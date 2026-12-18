@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>종이 한 장으로 어디까지 해봤니? | 어게인 실험과학 수학학원</title>
+<meta name="description" content="터치로 알아보는 면 · 뫼비우스의 띠 · 둘레 · 진동 · 공기저항 · 비행 안정성">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6fbff; --ice:#e3f3fd; --ice2:#bfe4fb; --blue:#3a9ae0; --blue-d:#2476b8; --cloud:#ffffff;
+  --org:#ffc933; --org-d:#8a6400; --org-s:#fff7d9;
+  --mint:#dff4fd; --mint2:#86cdf2; --mint-d:#2476b8;
+  --red:#d9363e; --red-d:#c25400; --red-s:#fff0c2;
+  --pur:#1f78bd; --pur-s:#f1ecfa;
+  --ink:#33414f; --sub:#6c7a8a; --line:#d3e7f5;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:500}
+body{min-height:100vh;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;overflow-x:hidden;
+  background:linear-gradient(90deg,rgba(58,154,224,.06) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(rgba(58,154,224,.06) 1px,transparent 1px) 0 0/34px 34px,
+  radial-gradient(circle at 0% 0%,#fff3c4 0 240px,transparent 420px),radial-gradient(circle at 100% 30%,#dff1fd 0 220px,transparent 420px),var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+
+.bbtn{font-family:"Jua",sans-serif;font-size:22px;min-height:62px;min-width:150px;padding:10px 28px;color:#fff;background:#2c86c9;border-radius:999px;
+  box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),0 5px 0 var(--blue-d);word-break:keep-all}
+.bbtn:active{transform:translateY(3px)}
+.bbtn:disabled{opacity:.35;cursor:default}
+.bbtn.org{color:#4d3800;background:var(--org);box-shadow:inset 0 -6px 0 rgba(0,0,0,.1),0 5px 0 var(--org-d)}
+.bbtn.white{background:#fff;color:var(--blue-d);box-shadow:inset 0 -6px 0 rgba(0,0,0,.05),0 5px 0 var(--line)}
+.bbtn.pulse{animation:pulse 1.2s infinite}
+.bbtn[hidden]{display:none}
+
+header{position:sticky;top:0;z-index:30;background:var(--cloud);box-shadow:0 3px 0 var(--line);padding:10px 16px}
+.head-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;flex:none}
+.titles{flex:1;min-width:0}
+.titles .brand{font-family:"Jua",sans-serif;font-size:16px;color:var(--sub)}
+.titles h1{margin:0;font-family:"Jua",sans-serif;font-weight:400;font-size:clamp(22px,4vw,34px);color:var(--pur);line-height:1.15;word-break:keep-all}
+.share{min-width:0;font-size:18px;min-height:54px;padding:8px 22px;display:flex;align-items:center;gap:6px;flex:none}
+
+nav{max-width:1100px;width:100%;margin:14px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.tab{position:relative;min-height:64px;border-radius:20px;background:#fff;font-family:"Jua",sans-serif;font-size:clamp(15px,1.9vw,19px);line-height:1.2;padding:6px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:3px solid transparent;box-shadow:0 3px 0 var(--line);word-break:keep-all;text-align:center}
+.tab .n{width:24px;height:24px;border-radius:50%;background:var(--ice2);color:var(--blue-d);font-size:14px;display:grid;place-items:center}
+.tab.on{background:var(--org-s);border-color:var(--org)}
+.tab.on .n{background:var(--org);color:#4d3800}
+.tab .star{position:absolute;top:-10px;right:-4px;font-size:22px;display:none}
+.tab.done .star{display:block;animation:pop .5s}
+
+main{flex:1;max-width:1100px;width:100%;margin:0 auto;padding:16px}
+.panel{display:none;animation:fadein .3s}
+.panel.on{display:block}
+.coach{display:flex;align-items:flex-end;gap:10px;margin:4px 0 12px}
+.coach svg{width:64px;height:64px;flex:none;animation:float 2.4s ease-in-out infinite}
+.bubble{position:relative;flex:1;min-width:0;background:#fff;border:3px solid var(--ice2);border-radius:22px;padding:12px 18px;font-family:"Jua",sans-serif;
+  font-size:clamp(18px,2.4vw,24px);line-height:1.45;word-break:keep-all;min-height:58px}
+.bubble::before{content:"";position:absolute;left:-14px;bottom:16px;border:10px solid transparent;border-right:14px solid var(--ice2);border-left:0}
+.bubble b{font-weight:400;color:var(--red-d)}
+.bubble b.c{color:var(--blue-d)}
+.bubble.new{animation:pop .4s}
+.card{display:none;margin:16px auto 0;max-width:880px;border-radius:24px;background:var(--mint);border:4px solid var(--mint2);padding:16px 20px;
+  font-family:"Jua",sans-serif;font-size:clamp(19px,2.5vw,24px);text-align:center;line-height:1.5;color:#17598c;word-break:keep-all}
+.card.on{display:block;animation:pop .5s}
+.card .big{display:block;font-size:1.3em;color:#0f4a78}
+.stage{position:relative;width:100%;margin:0 auto;border-radius:28px;overflow:hidden;touch-action:none;box-shadow:0 6px 0 var(--line);background:#f4fbff}
+.stage>svg{display:block;width:100%;height:auto;touch-action:none}
+.row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.cap{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:#fff3c4;border:3px solid #ffd666;border-radius:999px;padding:5px 16px;font-family:"Jua",sans-serif;
+  font-size:clamp(13px,2vw,21px);white-space:nowrap;z-index:5;max-width:96%;pointer-events:none}
+.cap.hot{background:var(--red-s);border-color:var(--red);color:var(--red-d)}
+.cap.cold{background:var(--ice);border-color:var(--blue);color:var(--blue-d)}
+.cap[hidden]{display:none}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.pills span{font-family:"Jua",sans-serif;font-size:clamp(15px,2vw,20px);background:#fff;border:3px solid var(--ice2);border-radius:999px;padding:4px 14px;color:var(--sub)}
+.pills span.ok{background:var(--mint);border-color:var(--mint2);color:#17598c}
+.pills span.now{background:var(--org-s);border-color:var(--org);color:var(--org-d)}
+.ring{fill:none;stroke:var(--org);stroke-width:8;stroke-dasharray:22 16}
+.tapme{cursor:pointer}
+.cmp{display:none;max-width:880px;margin:16px auto 0;background:#fff;border-radius:24px;box-shadow:0 4px 0 var(--line);padding:10px}
+.cmp.on{display:block;animation:pop .5s}
+.cmp svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.cmp .t{font-family:"Jua",sans-serif;font-size:clamp(18px,2.4vw,23px);text-align:center;color:var(--ink);word-break:keep-all;padding:4px 10px 8px}
+.words{max-width:880px;margin:16px auto 0;display:none;gap:10px}
+.words.on{display:grid;animation:fadein .4s}
+.words div{display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:10px 18px;box-shadow:0 3px 0 var(--line);font-size:clamp(16px,2.2vw,21px);word-break:keep-all;line-height:1.4}
+.words b{font-family:"Jua",sans-serif;font-weight:400;font-size:1.2em;min-width:4.6em;text-align:center;border-radius:999px;padding:4px 12px;flex:none;background:var(--red-s);color:var(--red-d)}
+.words .d b{background:var(--ice);color:var(--blue-d)}
+.words .m b{background:var(--mint);color:#17598c}
+.card,.words,.cmp{scroll-margin-top:90px}
+/* O/X 퀴즈 */
+.dots{display:flex;gap:10px;justify-content:center;margin:6px 0 12px}
+.dots i{width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid var(--ice2);font-style:normal;font-family:"Jua",sans-serif;font-size:17px;color:var(--blue-d);display:grid;place-items:center}
+.dots i.now{border-color:var(--org);background:var(--org-s);color:var(--org-d)}
+.dots i.ok{background:var(--mint2);border-color:var(--mint-d);color:#fff}
+.qbox{max-width:880px;margin:0 auto;background:#fff;border:4px solid var(--ice2);border-radius:26px;padding:20px;text-align:center;font-family:"Jua",sans-serif;
+  font-size:clamp(22px,3.4vw,34px);line-height:1.4;word-break:keep-all;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.qbox small{font-size:.55em;color:var(--sub)}
+.ox{display:flex;gap:24px;justify-content:center;margin-top:18px}
+.oxb{width:clamp(120px,24vw,180px);height:clamp(120px,24vw,180px);border-radius:32px;background:#fff;font-family:"Jua",sans-serif;font-size:clamp(70px,14vw,110px);line-height:1;
+  display:grid;place-items:center;box-shadow:inset 0 -8px 0 rgba(0,0,0,.06),0 6px 0 var(--line)}
+.oxb.o{color:var(--blue);border:5px solid var(--blue)}
+.oxb.x{color:#f08a00;border:5px solid var(--org)}
+.oxb:active{transform:translateY(4px)}
+.oxb:disabled{opacity:.4}
+.oxb.pick{background:var(--mint)}
+.qfb{min-height:64px;margin:16px auto 0;max-width:880px;border-radius:20px;padding:10px 16px;font-family:"Jua",sans-serif;font-size:clamp(18px,2.4vw,23px);
+  text-align:center;line-height:1.4;word-break:keep-all;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--sub)}
+.qfb.good{background:var(--mint);color:#17598c;animation:pop .4s}
+.qfb.bad{background:#fff3c4;color:#8a6400;animation:shake .4s}
+
+footer{margin-top:28px;background:var(--blue-d);color:#fff;text-align:center;padding:20px 16px 26px}
+footer .brand{font-family:"Jua",sans-serif;font-size:22px}
+footer .tel{margin-top:4px;font-size:18px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:#fff;font-family:"Jua",sans-serif;font-size:20px;padding:14px 26px;border-radius:999px;z-index:70;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.fly{position:fixed;bottom:-160px;width:70px;z-index:58;pointer-events:none;animation:upup linear forwards}
+.fly svg{display:block;width:100%;height:auto;animation:sway 1.1s ease-in-out infinite alternate}
+
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{margin-left:0}25%{margin-left:-7px}75%{margin-left:7px}}
+@keyframes float{50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@keyframes upup{to{transform:translateY(calc(-100vh - 320px))}}
+@keyframes sway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@media (max-width:760px){
+  nav{grid-template-columns:repeat(3,1fr);gap:6px}
+  .tab{font-size:14px;min-height:58px;border-radius:14px}
+  .share{padding:8px 16px}
+  .titles .brand{font-size:13px}
+  .coach svg{width:50px;height:50px}
+  .bbtn{font-size:19px;padding:10px 20px}
+  .cap{position:static;transform:none;display:block;width:fit-content;margin:8px auto;white-space:normal;text-align:center;font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.play{display:grid;grid-template-columns:minmax(0,max(480px,calc((100vh - 348px)*1.6))) 200px;gap:16px;justify-content:center;align-items:center}
+.bubble{min-height:calc(2.9em + 30px);display:block;align-content:center}
+.titles h1 span{display:inline-block;white-space:nowrap}
+.side{display:flex;flex-direction:column;gap:16px}
+.side .bbtn{min-width:0;width:100%;padding:10px 8px;min-height:70px;line-height:1.2}
+.side .bbtn[aria-pressed=true]{background:#2c86c9;color:#fff;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),0 5px 0 var(--blue-d)}
+.picks{display:flex;flex-direction:column;gap:10px}
+.picks button{font-family:"Jua",sans-serif;font-size:21px;min-height:58px;border-radius:18px;background:#fff;border:4px solid var(--ice2);color:var(--sub);word-break:keep-all}
+.picks button.on{border-color:var(--org);background:var(--org-s);color:#6b4e00}
+.t{font-family:"Jua",sans-serif;font-size:44px}.t.s{font-size:38px}
+.stage text{pointer-events:none}
+.play+.cap{position:static;transform:none;display:block;width:fit-content;margin:10px auto 0;white-space:normal;text-align:center;word-break:keep-all}.play+.cap[hidden]{display:block;visibility:hidden}.play+.cap[hidden]::before{content:"."}
+.side .bbtn:disabled{opacity:.35}
+.t2{font-family:"Jua",sans-serif;font-size:clamp(18px,2.4vw,23px);text-align:center;word-break:keep-all;padding:4px 10px 8px;line-height:1.45}
+@media (max-width:760px){
+  main{padding:12px}
+  .bubble{min-height:calc(4.35em + 30px);padding:12px 14px}.bubble br{display:none}
+  .play{grid-template-columns:minmax(0,1fr);gap:10px}
+  .stage{border-radius:18px}
+  .side{flex-flow:row wrap;gap:10px;justify-content:center}
+  .side .bbtn{flex:1 1 30%;min-height:60px;font-size:18px}
+  .picks{flex-direction:row;flex:1 1 100%}.picks button{flex:1;font-size:18px;min-height:52px}
+  .play .cap{font-size:15px;margin:6px auto;padding:3px 12px;word-break:keep-all}
+  .cap[hidden]{display:block;visibility:hidden}.cap[hidden]::before{content:"."}
+  .words div{flex-direction:column;align-items:flex-start;gap:6px}
+}
+</style>
+<style>
+/* 이번 주 추가 : 질문 버튼 · 슬라이더 */
+.ask{display:none;max-width:880px;margin:16px auto 0;background:#fff;border:4px solid var(--org);border-radius:24px;padding:14px 16px;text-align:center}
+.ask.on{display:block;animation:pop .45s}
+.ask .q{font-family:"Jua",sans-serif;font-size:clamp(20px,2.8vw,27px);color:var(--ink);word-break:keep-all;margin-bottom:10px}
+.ask .bs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.ask button{font-family:"Jua",sans-serif;font-size:clamp(19px,2.5vw,24px);min-height:62px;min-width:180px;padding:8px 22px;border-radius:18px;background:#fff;border:4px solid var(--ice2);color:var(--blue-d);word-break:keep-all}
+.ask button.ok{background:var(--mint);border-color:var(--mint2);color:#17598c}
+.ask button.no{background:#fff3c4;border-color:var(--org);animation:shake .4s}
+.ask,.qwords{scroll-margin-top:90px}
+.slide{background:#fff;border-radius:22px;box-shadow:0 4px 0 var(--line);margin-top:12px;padding:12px 22px 8px}
+.slide .lab{font-family:"Jua",sans-serif;font-size:clamp(18px,2.3vw,22px);color:var(--sub);text-align:center}
+.slide input{width:100%;height:44px;margin:4px 0;accent-color:#f08a00;cursor:pointer}
+.slide input::-webkit-slider-thumb{width:40px;height:40px}
+.slide .ticks{display:flex;justify-content:space-between;gap:6px}
+.slide .ticks button{font-family:"Jua",sans-serif;font-size:clamp(15px,2vw,20px);color:var(--sub);padding:4px 6px;border-radius:12px;word-break:keep-all}
+.slide .ticks button.on{color:#6b4e00;background:var(--org-s)}
+.qwords{display:none;flex-wrap:wrap;gap:10px;justify-content:center;max-width:880px;margin:18px auto 0}
+.qwords.on{display:flex}
+.qwords button{font-family:"Jua",sans-serif;font-size:clamp(20px,2.8vw,26px);min-height:66px;min-width:150px;padding:8px 20px;border-radius:20px;background:#fff;border:4px solid var(--ice2);color:var(--blue-d);
+  box-shadow:0 5px 0 var(--line)}
+.qwords button:active{transform:translateY(3px)}
+.qwords button.pick{background:var(--mint);border-color:var(--mint2)}
+.ox[hidden]{display:none}
+.play.p3{grid-template-columns:minmax(0,max(480px,calc((100vh - 470px)*1.6))) 200px}
+@media (max-width:760px){.play.p3{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <svg class="logo" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#pIcon"/></svg>
+    <div class="titles">
+      <div class="brand">어게인 실험과학 수학학원</div>
+      <h1><span>종이 한 장으로</span> <span>어디까지 해봤니?</span></h1>
+    </div>
+    <button class="bbtn white share" id="share" aria-label="공유하기">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2476b8" stroke-width="2.6" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      <span>공유하기</span>
+    </button>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 비틀린 종이 띠 (얼굴 없음) -->
+    <g id="pIcon"><circle r="54" fill="#e3f3fd" stroke="#8ccdf2" stroke-width="5"/><path d="M-36 0C-36 -26 -6 -24 0 0S36 26 36 0S6 -24 0 0S-36 26 -36 0Z" fill="none" stroke="#c96a10" stroke-width="15" stroke-linejoin="round"/><path d="M-36 0C-36 -26 -6 -24 0 0S36 26 36 0S6 -24 0 0S-36 26 -36 0Z" fill="none" stroke="#ffc933" stroke-width="8" stroke-linejoin="round"/></g>
+    <g id="planeIcon"><circle r="54" fill="#e3f3fd" stroke="#8ccdf2" stroke-width="5"/><path d="M-40 -14H38" stroke="#e0603a" stroke-width="7" stroke-linecap="round"/><ellipse cx="30" cy="-2" rx="6" ry="13" fill="none" stroke="#3a9ae0" stroke-width="6"/><ellipse cx="-32" cy="10" rx="9" ry="25" fill="none" stroke="#ff9f43" stroke-width="7"/></g>
+    <g id="popIcon"><circle r="54" fill="#e3f3fd" stroke="#8ccdf2" stroke-width="5"/><path d="M-34 -30L34 -18L-14 34Z" fill="#fffaf0" stroke="#b89b62" stroke-width="5" stroke-linejoin="round"/><path d="M34 -18L-14 34L36 30Z" fill="#ffe3a3" stroke="#b89b62" stroke-width="5" stroke-linejoin="round"/></g>
+  </defs>
+</svg>
+
+<nav id="tabs">
+  <button class="tab on"><span class="n">1</span>개미 걷기<span class="star">⭐</span></button>
+  <button class="tab"><span class="n">2</span>고리 자르기<span class="star">⭐</span></button>
+  <button class="tab"><span class="n">3</span>몸 통과 고리<span class="star">⭐</span></button>
+  <button class="tab"><span class="n">4</span>종이 딱총<span class="star">⭐</span></button>
+  <button class="tab"><span class="n">5</span>고리 비행기<span class="star">⭐</span></button>
+  <button class="tab"><span class="n">6</span>퀴즈<span class="star">⭐</span></button>
+</nav>
+
+<main>
+<!-- 1. 개미 걷기 : 면 · 뫼비우스의 띠 -->
+<section class="panel on" id="p1">
+  <div class="coach"><svg viewBox="-60 -60 120 120"><use href="#pIcon"/></svg><div class="bubble" id="b1"></div></div>
+  <div class="play">
+    <div class="stage">
+      <svg id="s1" viewBox="0 0 1200 750" role="img" aria-label="종이 고리 위를 개미가 걸으며 지나간 면을 주황색으로 칠하는 그림">
+        <rect width="1200" height="750" fill="#eaf5fc"/><ellipse cx="600" cy="640" rx="440" ry="60" fill="#d6eaf7"/>
+        <g id="g1"></g>
+      </svg>
+    </div>
+    <div class="side">
+      <div class="picks" id="pick1"><button data-k="0">보통 고리</button><button data-k="1">뫼비우스의 띠</button></div>
+      <button class="bbtn org" id="go1">개미 출발</button>
+      <button class="bbtn white" id="re1">처음부터</button>
+    </div>
+  </div>
+  <div class="cap" id="cap1" hidden></div>
+  <div class="pills" id="cnt1"></div>
+  <div class="ask" id="ask1"><div class="q">뫼비우스의 띠는 면이 몇 개일까요?</div><div class="bs"><button data-k="0">면이 두 개</button><button data-k="1">면이 하나</button></div></div>
+  <div class="card" id="c1"><span class="big">반 바퀴 비틀어 이어서 면이 하나뿐인 띠를 뫼비우스의 띠라고 해요!</span>면이 사라진 것이 아니에요. 두 면이 하나로 이어진 거예요.</div>
+  <div class="words" id="w1"><div><b>면</b>보통 종이 고리는 안쪽 면과 바깥쪽 면, 면이 두 개예요.</div><div class="d"><b>뫼비우스의 띠</b>반 바퀴 비틀어 이어서 면이 하나뿐인 띠</div><div class="m"><b>어디에 쓰여요</b>재활용 표시의 세 화살표도 뫼비우스의 띠 모양이에요.</div></div>
+</section>
+
+<!-- 2. 고리 자르기 -->
+<section class="panel" id="p2">
+  <div class="coach"><svg viewBox="-60 -60 120 120"><use href="#pIcon"/></svg><div class="bubble" id="b2"></div></div>
+  <div class="play">
+    <div class="stage">
+      <svg id="s2" viewBox="0 0 1200 750" role="img" aria-label="보통 고리와 뫼비우스의 띠를 가운데 선을 따라 잘라 보는 그림">
+        <rect width="1200" height="750" fill="#eaf5fc"/><ellipse cx="600" cy="660" rx="500" ry="55" fill="#d6eaf7"/>
+        <g id="g2"></g>
+      </svg>
+    </div>
+    <div class="side">
+      <div class="picks" id="pick2"><button data-k="0">보통 고리</button><button data-k="1">뫼비우스의 띠</button></div>
+      <button class="bbtn org" id="go2">가운데 자르기</button>
+      <button class="bbtn white" id="re2">처음부터</button>
+    </div>
+  </div>
+  <div class="cap" id="cap2" hidden></div>
+  <div class="pills" id="cnt2"></div>
+  <div class="ask" id="ask2"><div class="q">뫼비우스의 띠를 가운데를 따라 자르면?</div><div class="bs"><button data-k="0">고리 2개</button><button data-k="1">긴 고리 1개</button></div></div>
+  <div class="card" id="c2"><span class="big">뫼비우스의 띠는 가운데를 따라 길게 잘라도 고리 하나로 남아요!</span>처음보다 길이가 두 배인 긴 고리 하나가 돼요.</div>
+  <div class="words" id="w2"><div><b>보통 고리</b>가운데를 따라 자르면 고리 2개가 돼요.</div><div class="d"><b>뫼비우스의 띠</b>가운데를 따라 자르면 길이가 두 배인 긴 고리 1개가 돼요.</div><div class="m"><b>자른 긴 고리</b>두 바퀴 꼬여 있어서 면이 두 개인 고리예요.</div></div>
+</section>
+
+<!-- 3. 몸 통과 고리 : 둘레 -->
+<section class="panel" id="p3">
+  <div class="coach"><svg viewBox="-60 -60 120 120"><use href="#pIcon"/></svg><div class="bubble" id="b3"></div></div>
+  <div class="play p3">
+    <div>
+      <div class="stage">
+        <svg id="s3" viewBox="0 0 1200 750" role="img" aria-label="A4 종이에 자르는 선을 긋고, 자른 고리의 둘레와 몸 크기를 비교하는 그림">
+          <rect width="1200" height="750" fill="#f1faff"/><rect y="590" width="1200" height="160" fill="#ffeeb8"/><path d="M0 590H1200" stroke="#f0cf6b" stroke-width="6"/>
+          <g id="g3"></g>
+        </svg>
+      </div>
+      <div class="slide">
+        <div class="lab">자르는 선의 간격을 바꿔 봐요</div>
+        <input type="range" id="r3" min="0" max="2" step="1" value="0" aria-label="자르는 선의 간격">
+        <div class="ticks" id="t3"><button data-k="0">자르기 전</button><button data-k="1">2센티미터 간격</button><button data-k="2">1센티미터 간격</button></div>
+      </div>
+    </div>
+    <div class="side">
+      <button class="bbtn org" id="go3">통과해 보기</button>
+      <button class="bbtn white" id="re3">처음부터</button>
+    </div>
+  </div>
+  <div class="cap" id="cap3" hidden></div>
+  <div class="pills" id="cnt3"></div>
+  <div class="ask" id="ask3"><div class="q">종이의 양은 어떻게 됐을까요?</div><div class="bs"><button data-k="0">늘었어요</button><button data-k="1">그대로예요</button></div></div>
+  <div class="card" id="c3"><span class="big">어떤 모양의 가장자리를 따라 한 바퀴 도는 길이를 둘레라고 해요!</span>종이가 고무줄처럼 늘어난 것이 아니에요. 자른 모양이 펼쳐진 거예요.</div>
+  <div class="words" id="w3"><div><b>둘레</b>어떤 모양의 가장자리를 따라 한 바퀴 도는 길이</div><div class="d"><b>A4 한 장</b>가장자리 한 바퀴는 약 1미터</div><div class="m"><b>자른 고리</b>2센티미터 간격이면 약 3미터, 1센티미터 간격이면 약 5.5미터</div></div>
+</section>
+
+<!-- 4. 종이 딱총 : 진동 -->
+<section class="panel" id="p4">
+  <div class="coach"><svg viewBox="-60 -60 120 120"><use href="#pIcon"/></svg><div class="bubble" id="b4"></div></div>
+  <div class="play">
+    <div class="stage">
+      <svg id="s4" viewBox="0 0 1200 750" role="img" aria-label="종이 딱총을 천천히, 빠르게 내릴 때 공기가 떨리는 모습을 보는 그림">
+        <rect width="1200" height="750" fill="#f1faff"/>
+        <g id="g4"></g>
+      </svg>
+    </div>
+    <div class="side">
+      <button class="bbtn org" id="sl4">천천히<br>내리기</button>
+      <button class="bbtn org" id="fa4">빠르게<br>내리기</button>
+      <button class="bbtn white" id="re4">처음부터</button>
+    </div>
+  </div>
+  <div class="cap" id="cap4" hidden></div>
+  <div class="pills" id="cnt4"></div>
+  <div class="ask" id="ask4"><div class="q">'펑' 소리가 난 까닭은 무엇일까요?</div><div class="bs"><button data-k="0">종이가 터져서</button><button data-k="1">공기가 떨려서</button></div></div>
+  <div class="card" id="c4"><span class="big">물체가 빠르게 떨리는 것을 진동이라고 해요!</span>소리는 공기의 떨림이 귀에 전해진 거예요. 종이가 터지는 것이 아니에요.</div>
+  <div class="words" id="w4"><div><b>진동</b>물체가 빠르게 떨리는 것</div><div class="d"><b>소리</b>공기의 떨림이 우리 귀까지 전해지면 소리가 들려요.</div><div class="m"><b>어디에 쓰여요</b>북은 가죽이, 스피커는 진동판이 떨리며 공기를 떨리게 해서 소리를 내요.</div></div>
+</section>
+
+<!-- 5. 고리 비행기 : 공기저항 · 비행 안정성 -->
+<section class="panel" id="p5">
+  <div class="coach"><svg viewBox="-60 -60 120 120"><use href="#pIcon"/></svg><div class="bubble" id="b5"></div></div>
+  <div class="play">
+    <div class="stage">
+      <svg id="s5" viewBox="0 0 1200 750" role="img" aria-label="고리 비행기를 작은 고리가 앞일 때와 큰 고리가 앞일 때 날려 보는 그림">
+        <rect width="1200" height="750" fill="#f1faff"/><rect y="640" width="1200" height="110" fill="#ffeeb8"/><path d="M0 640H1200" stroke="#f0cf6b" stroke-width="6"/>
+        <g id="floor5"></g>
+        <g id="g5"></g>
+      </svg>
+    </div>
+    <div class="side">
+      <div class="picks" id="pick5"><button data-k="0">작은 고리가<br>앞</button><button data-k="1">큰 고리가<br>앞</button></div>
+      <button class="bbtn org" id="go5">날리기</button>
+      <button class="bbtn white" id="re5">처음부터</button>
+    </div>
+  </div>
+  <div class="cap" id="cap5" hidden></div>
+  <div class="pills" id="cnt5"></div>
+  <div class="ask" id="ask5"><div class="q">똑바로 날아간 때는 언제일까요?</div><div class="bs"><button data-k="0">작은 고리가 앞</button><button data-k="1">큰 고리가 앞</button></div></div>
+  <div class="card" id="c5"><span class="big">날아가는 물체가 방향을 바르게 유지하는 성질을 비행 안정성이라고 해요!</span>뒤쪽 큰 고리가 공기저항을 더 많이 받아 뒤로 끌려서, 작은 고리가 다시 앞을 향해요.</div>
+  <div class="words" id="w5"><div><b>공기저항</b>공기가 움직이는 물체를 막는 힘</div><div class="d"><b>비행 안정성</b>날아가는 물체가 방향을 바르게 유지하는 성질</div><div class="m"><b>어디에 쓰여요</b>셔틀콕 깃털, 화살 깃. 낙하산은 넓게 펼쳐질수록 공기저항을 많이 받아요.</div></div>
+</section>
+
+<!-- 6. O/X · 낱말 퀴즈 -->
+<section class="panel" id="p6">
+  <div class="coach"><svg viewBox="-60 -60 120 120"><use href="#pIcon"/></svg><div class="bubble" id="b6">다섯 가지 실험을 떠올려 봐요. <br>O/X를 고르고, 알맞은 낱말을 눌러요!</div></div>
+  <div class="dots" id="dots6"></div>
+  <div class="qbox" id="q6"></div>
+  <div class="ox" id="ox6"><button class="oxb o" id="o6" aria-label="맞아요">O</button><button class="oxb x" id="x6" aria-label="틀려요">X</button></div>
+  <div class="qwords" id="qw6"></div>
+  <div class="qfb" id="fb6" aria-live="polite"></div>
+  <div class="row"><button class="bbtn org pulse" id="nx6" hidden>다음 문제 ▶</button><button class="bbtn white" id="re6" hidden>다시 하기</button></div>
+  <div class="card" id="c6"><span class="big">모든 문제를 풀었어요!</span>면 · 뫼비우스의 띠 · 둘레 · 진동 · 공기저항 · 비행 안정성! 같은 종이도 모양을 바꾸면 할 수 있는 일이 달라져요.</div>
+</section>
+</main>
+
+<footer>
+  <div class="brand">어게인 실험과학 수학학원</div>
+  <div class="tel">교육문의 010.2976.5774</div>
+</footer>
+<div class="toast" id="toast"></div>
+<canvas id="fx"></canvas>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const rand = (a, b) => a + Math.random() * (b - a);
+const lerp = (a, b, t) => a + (b - a) * t;
+const show = (el, on) => el.style.display = on ? '' : 'none';
+const NS = 'http://www.w3.org/2000/svg';
+
+/* ---------- 소리 ---------- */
+let ac;
+const audio = () => { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; };
+function tone(f, d = .15, type = 'sine', at = 0, v = .18, f2) {
+  try {
+    const a = audio(), t = a.currentTime + at, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + d);
+  } catch (e) {}
+}
+const sfx = {
+  pop: () => { tone(520, .09, 'triangle'); tone(780, .1, 'triangle', .06); },
+  good: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .25, 'triangle', i * .09)),
+  win: () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, .3, 'triangle', i * .1)),
+  bad: () => { tone(300, .18, 'triangle', 0, .12); tone(220, .28, 'triangle', .15, .12); },
+};
+
+/* ---------- 반짝이 · 꽃가루 ---------- */
+const cv = $('#fx'), cx = cv.getContext('2d');
+let parts = [], running = false;
+const COLORS = ['#ffc933', '#3a9ae0', '#ffe58a', '#6dbff0', '#ffffff', '#bfe4fb'];
+function resizeFx() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+addEventListener('resize', resizeFx); resizeFx();
+function sparkle(x, y, n = 22) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * 6.28, sp = rand(3, 8);
+    parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2, r: 0, vr: .2, s: rand(7, 12), c: COLORS[i % 4], life: 50, star: true });
+  }
+  kick();
+}
+function confetti() {
+  for (let i = 0; i < 140; i++) parts.push({ x: rand(0, innerWidth), y: rand(-200, -10), vx: rand(-1.5, 1.5), vy: rand(1, 4), r: rand(0, 6), vr: rand(-.2, .2), s: rand(6, 11), c: COLORS[i % 6], life: 200, star: false });
+  kick();
+}
+function kick() { if (!running) { running = true; requestAnimationFrame(fxLoop); } }
+function fxLoop() {
+  const k = devicePixelRatio; cx.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter(p => p.life-- > 0 && p.y < innerHeight + 40);
+  for (const p of parts) {
+    p.vy += p.star ? .14 : .03; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    cx.save(); cx.translate(p.x * k, p.y * k); cx.rotate(p.r); cx.globalAlpha = Math.min(1, p.life / 20); cx.fillStyle = p.c;
+    if (p.star) { cx.beginPath(); for (let i = 0; i < 10; i++) { const rr = (i % 2 ? p.s / 2.4 : p.s) * k, a = i * Math.PI / 5; cx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } cx.fill(); }
+    else { cx.fillRect(-p.s * k / 2, -p.s * k / 4, p.s * k, p.s * k / 2); }
+    cx.restore();
+  }
+  if (parts.length) requestAnimationFrame(fxLoop); else { running = false; cx.clearRect(0, 0, cv.width, cv.height); }
+}
+// 보상: 종이 고리, 고리 비행기, 종이 딱총이 둥실둥실 날아오름
+const FLY = i => `<svg viewBox="-60 -60 120 120"><use href="#${['pIcon', 'planeIcon', 'popIcon'][i % 3]}"/></svg>`;
+function celebrate() {
+  sfx.win(); confetti();
+  for (let i = 0; i < 8; i++) {
+    const b = document.createElement('div'); b.className = 'fly';
+    b.style.left = rand(4, 88) + 'vw';
+    b.style.animationDuration = rand(3.2, 5) + 's'; b.style.animationDelay = rand(0, 1.2) + 's';
+    b.innerHTML = FLY(i);
+    b.addEventListener('animationend', e => e.target === b && b.remove()); document.body.appendChild(b);
+  }
+}
+
+/* ---------- 공통 ---------- */
+function coach(id, html) { const el = $(id); el.classList.remove('new'); void el.offsetWidth; el.classList.add('new'); el.innerHTML = html.replace(/<br>/g, ' <br>'); }
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2000); }
+function showCard(id) { const c = $(id); c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); setTimeout(() => c.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 300); }
+function setCap(el, t, cls) { el.hidden = !t; el.textContent = t; el.className = 'cap' + (cls ? ' ' + cls : ''); }
+const tabs = $$('.tab'), panels = $$('.panel');
+function finish(i, card) { showCard(card); if (!tabs[i].classList.contains('done')) { tabs[i].classList.add('done'); celebrate(); } else sfx.good(); }
+function openTab(i) {
+  tabs.forEach((x, j) => x.classList.toggle('on', j === i));
+  panels.forEach((p, j) => p.classList.toggle('on', j === i));
+}
+tabs.forEach((t, i) => t.onclick = () => { openTab(i); sfx.pop(); });
+// 주소 끝에 #1~#6 를 붙이면 그 탭이 바로 열림
+{ const h = +location.hash.slice(1); if (h >= 1 && h <= 6) openTab(h - 1); }
+$('#share').onclick = async () => {
+  const url = location.href;
+  if (navigator.share) { try { await navigator.share({ title: '종이 한 장으로 어디까지 해봤니?', text: '어게인 실험과학 수학학원 · 뫼비우스의 띠 · 둘레 · 진동 · 공기저항 · 비행 안정성', url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  toast('주소가 복사됐어요');
+};
+const loops = [];
+const loop = (i, fn) => loops.push([i, fn]);
+let lastT = performance.now();
+requestAnimationFrame(function frame(now) {
+  const dt = Math.min(40, now - lastT); lastT = now;
+  for (const [i, fn] of loops) if (panels[i].classList.contains('on')) fn(dt, now);
+  requestAnimationFrame(frame);
+});
+function tween(ms, fn, done) {
+  const t0 = performance.now();
+  requestAnimationFrame(function f(now) { const q = Math.min(1, (now - t0) / ms); fn(1 - Math.pow(1 - q, 3)); if (q < 1) requestAnimationFrame(f); else done && done(); });
+}
+const dist = (a, b, c, d) => Math.hypot(a - c, b - d);
+// 끌기: 누른 채 움직이기 (pointer 이벤트)
+function dragOn(svg, el, h) {
+  el.addEventListener('pointerdown', e => {
+    if (h.can && !h.can()) return;
+    e.preventDefault(); audio();
+    try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+    const M = svg.getScreenCTM().inverse(), pt = ev => new DOMPoint(ev.clientX, ev.clientY).matrixTransform(M); // 끄는 동안 화면이 밀려도 튀지 않게 처음 자리로 셈
+    const mv = ev => h.move(pt(ev), ev);
+    const up = ev => { svg.removeEventListener('pointermove', mv); svg.removeEventListener('pointerup', up); svg.removeEventListener('pointercancel', up); h.end && h.end(pt(ev), ev); };
+    svg.addEventListener('pointermove', mv); svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+    h.start && h.start(pt(e), e);
+  });
+}
+
+/* ---------- 이 앱에서 함께 쓰는 것 ---------- */
+const attr = (el, o) => { for (const k in o) el.setAttribute(k, o[k]); };
+const AIR = '#f08a00';
+// 화살표 : (x,y)에서 시작해 ang(도) 방향으로 len만큼
+function arrow(x, y, ang, len, w = 18, c = AIR) {
+  const h = w * 1.5, n = len - h;
+  return `<path transform="translate(${x} ${y}) rotate(${ang})" d="M0 ${-w / 2} H${n} V${-w * 1.15} L${len} 0 L${n} ${w * 1.15} V${w / 2} H0Z" fill="${c}" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>`;
+}
+// 같은 말은 다시 띄우지 않는 도움말
+function sayer(id) { let last; return h => { if (h !== last) { last = h; coach(id, h); } }; }
+function pills(id, names) {
+  const box = $(id), done = new Set();
+  const draw = () => box.innerHTML = names.map((n, i) => `<span class="${done.has(i) ? 'ok' : ''}">${done.has(i) ? '✔ ' : ''}${n}</span>`).join('');
+  draw();
+  return { has: i => done.has(i), all: () => done.size === names.length, reset() { done.clear(); draw(); },
+    add(i) { if (done.has(i)) return false; done.add(i); draw(); sfx.good(); return true; } };
+}
+function picker(id, fn) { const bs = [...$(id).children]; bs.forEach(b => b.onclick = () => { sfx.pop(); fn(b.dataset.k); }); return k => bs.forEach(b => { b.classList.toggle('on', b.dataset.k === k); b.setAttribute('aria-pressed', b.dataset.k === k); }); }
+const hideEnd = i => ['#c' + i, '#w' + i, '#cmp' + i].forEach(s => $(s) && $(s).classList.remove('on'));
+const BLUE = '#1f78bd', TABLE = 646;
+const txt = (x, y, t, c, an = 'middle', cls = 't') => `<text class="${cls}" x="${x}" y="${y}" text-anchor="${an}" fill="${c}">${t}</text>`;
+const badge = (x, y, n) => n ? `<circle cx="${x}" cy="${y}" r="62" fill="#fff7d9" stroke="#ffc933" stroke-width="8"/><text x="${x}" y="${y + 25}" text-anchor="middle" font-family="Jua" font-size="72" fill="#8a6400">${n}</text>` : '';
+const end = (i, msg, say) => setTimeout(() => { finish(i - 1, '#c' + i); $('#w' + i).classList.add('on'); say(msg); }, 1300);
+const ease = q => q * q * (3 - 2 * q);
+const tri = v => Math.abs((v % 2 + 2) % 2 - 1);   // 0~1을 오가는 값
+const gas = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#aab4bd" fill-opacity=".2" stroke="#7d8a95" stroke-width="4" stroke-dasharray="12 9"/>`;
+// 끌어 옮기는 물건 : 제자리(home) · 붓는 자리 · 기울기
+function mover(home) { return { x: home[0], y: home[1], a: 0, tx: home[0], ty: home[1], ta: 0, drag: false }; }
+function moveTo(o, dt) { if (o.drag) return; const k = Math.min(1, dt / 110); o.x += (o.tx - o.x) * k; o.y += (o.ty - o.y) * k; o.a += (o.ta - o.a) * k; }
+const place = (el, o, piv) => el.setAttribute('transform', `translate(${o.x} ${o.y}) rotate(${o.a} ${piv[0]} ${piv[1]})`);
+
+const sfxBang = () => {
+  try {
+    const a = audio(), n = a.sampleRate * .35 | 0, b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 7);
+    const s = a.createBufferSource(), g = a.createGain(); g.gain.value = .7; s.buffer = b; s.connect(g).connect(a.destination); s.start();
+  } catch (e) {}
+  tone(120, .25, 'sine', 0, .35, 45);
+};
+// 질문 상자 : 맞는 답(right)을 누르면 onOk
+function asker(id, right, onOk) {
+  const box = $(id), bs = [...box.querySelectorAll('button')]; let lock = false;
+  bs.forEach(b => b.onclick = e => {
+    if (lock) return; audio();
+    if (b.dataset.k === right) { lock = true; b.classList.add('ok'); sparkle(e.clientX, e.clientY, 18); onOk(); }
+    else { sfx.bad(); b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); toast('다시 생각해 봐요'); }
+  });
+  return {
+    show() { if (!box.classList.contains('on')) { box.classList.add('on'); setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 300); } },
+    reset() { lock = false; bs.forEach(b => b.classList.remove('ok', 'no')); box.classList.remove('on'); }
+  };
+}
+const endAll = i => { hideEnd(i); $('#ask' + i) && $('#ask' + i).classList.remove('on'); };
+
+/* ---------- 종이 띠 3D 그리기 ---------- */
+const TAU = Math.PI * 2, ELV = 24 * Math.PI / 180, CE = Math.cos(ELV), SE = Math.sin(ELV), VIEW = [0, -CE, SE];
+const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const unit = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+const G1 = x => x - Math.sin(TAU * x) / TAU, H = x => G1(G1(x));   // 비틀림을 한곳에 모으는 곡선 (H(x+1) = H(x)+1)
+const RR = 335, BW = 120, A0 = -0.3 - Math.PI;                     // 고리 반지름 · 띠 너비 · 비틀린 곳이 앞 오른쪽에 오게
+// 띠 : s(0~2π)는 고리를 도는 자리, v는 띠 너비 방향. mob이면 반 바퀴 비틀림
+const band = mob => (s, v) => {
+  const a = s + A0, c = Math.cos(a), n = Math.sin(a), th = mob ? Math.PI * H(s / TAU) : 0, st = Math.sin(th);
+  return [RR * c + v * st * c, RR * n + v * st * n, v * Math.cos(th)];
+};
+const pr = (p, cx = 600, cy = 370) => [cx + p[0], cy - (p[2] * CE + p[1] * SE), -p[1] * CE + p[2] * SE];
+const nrm = (f, s) => { const p = f(s, 0); return unit(cross(sub3(f(s + .001, 0), p), sub3(f(s, 1), p))); };
+function shade(hex, k) { const n = parseInt(hex.slice(1), 16); return `rgb(${(n >> 16) * k | 0},${((n >> 8) & 255) * k | 0},${(n & 255) * k | 0})`; }
+const PAPER = '#ffffff', PAINT = '#ffb84d', EDGE = '#7f8f9c';
+const seg = (a, b, c = EDGE, w = 3, dash = '') => `<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+// 조각들을 작은 네모로 나눠 먼 것부터 그림. 조각 = { f, s0, s1, ns, v0, v1, nv, flip, mid, color(i, j, 앞면A가 보이나) }
+function strip(pieces, extra = []) {
+  const items = [];
+  for (const P of pieces) {
+    const ds = (P.s1 - P.s0) / P.ns, dv = (P.v1 - P.v0) / P.nv;
+    for (let i = 0; i < P.ns; i++) for (let j = 0; j < P.nv; j++) {
+      const sa = P.s0 + i * ds, va = P.v0 + j * dv;
+      const w = [P.f(sa, va), P.f(sa + ds, va), P.f(sa + ds, va + dv), P.f(sa, va + dv)];
+      const n = unit(cross(sub3(w[1], w[0]), sub3(w[3], w[0]))), fd = dot(n, VIEW) * (P.flip || 1);
+      const q = w.map(p => pr(p, P.cx, P.cy)), depth = (q[0][2] + q[1][2] + q[2][2] + q[3][2]) / 4;
+      const col = shade(P.color(Math.floor(i * (P.k || 1)), j, fd > 0), .74 + .26 * Math.abs(fd));
+      let svg = `<path d="M${q.map(a => a[0].toFixed(1) + ' ' + a[1].toFixed(1)).join('L')}Z" fill="${col}" stroke="${col}" stroke-width="1.6" stroke-linejoin="round"/>`;
+      if (j === 0) svg += seg(q[0], q[1]);
+      if (j === P.nv - 1) svg += seg(q[3], q[2]);
+      if (P.mid && j === 0) svg += seg(q[3], q[2], '#e0603a', 4, '10 8');
+      if (P.mid && j === P.nv - 1 && j > 0) svg += seg(q[0], q[1], '#e0603a', 4, '10 8');
+      items.push([depth, svg]);
+    }
+  }
+  items.push(...extra);
+  items.sort((a, b) => a[0] - b[0]);
+  return items.map(a => a[1]).join('');
+}
+const ant = (q, ang, ghost) => `<g transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)}) rotate(${ang.toFixed(1)}) scale(1.35)" opacity="${ghost ? .38 : 1}">
+  <path d="M-4 0L-12 -12M-4 0L-12 12M2 0L2 -14M2 0L2 14M7 0L15 -11M7 0L15 11M17 -4L25 -10M17 4L25 10" stroke="#3d2612" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <ellipse cx="-14" cy="0" rx="11" ry="8" fill="#5b3a1e"/><ellipse cx="1" cy="0" rx="6" ry="5" fill="#5b3a1e"/><circle cx="13" cy="0" r="6.5" fill="#5b3a1e"/></g>`;
+
+/* =========== 1. 개미 걷기 =========== */
+(() => {
+  const g = $('#g1'), cap = $('#cap1'), go = $('#go1'), say = sayer('#b1'), P = pills('#cnt1', ['보통 고리 걷기', '뫼비우스의 띠 걷기']);
+  const NS = 96, S0 = 1.07, END = S0 + 2 * TAU, SPD = 1.25;   // 출발 자리(앞 왼쪽) · 두 바퀴 · 빠르기
+  let mode, f, flip, t, run, paint, walked, ended;
+  const A = asker('#ask1', '1', () => { ended = true; end(1, '보통 고리는 면이 <b>두 개</b>, 뫼비우스의 띠는 면이 <b>하나</b>예요.<br>두 면이 하나로 이어졌어요.', say); });
+  const mark = picker('#pick1', k => { if (run) { toast('개미가 다 걸을 때까지 기다려요'); return; } setMode(+k); });
+  function setMode(k) {
+    mode = k; mark(String(k)); f = band(k === 1); t = S0; run = walked = false; paint = [new Uint8Array(NS), new Uint8Array(NS)];
+    const a = S0 + A0; flip = dot(nrm(f, S0), [Math.cos(a), Math.sin(a), 0]) > 0 ? 1 : -1;   // 출발한 쪽(바깥쪽)을 앞면 A로
+    go.disabled = false; go.textContent = '개미 출발';
+  }
+  go.onclick = () => { audio(); if (run) return; sfx.pop(); if (walked) { paint = [new Uint8Array(NS), new Uint8Array(NS)]; } t = S0; walked = false; run = true; go.disabled = true; };
+  loop(0, dt => {
+    if (run) { t = Math.min(END, t + dt / 1000 * SPD); if (t >= END) { run = false; walked = true; go.disabled = false; go.textContent = '다시 걷기'; done(); } }
+    const side = mode && Math.floor(t / TAU) % 2 ? 1 : 0, sm = t % TAU, i = Math.min(NS - 1, Math.floor(sm / TAU * NS)), sg = side ? -1 : 1;
+    if (run) paint[side][i] = 1;
+    const nA = nrm(f, sm).map(v => v * flip * sg), p0 = f(sm, 0), q = pr([p0[0] + nA[0] * 10, p0[1] + nA[1] * 10, p0[2] + nA[2] * 10]);
+    const q2 = pr(f(sm + .06, 0)), q1 = pr(p0), ang = Math.atan2(q2[1] - q1[1], q2[0] - q1[0]) * 180 / Math.PI, vis = dot(nA, VIEW) > 0;
+    const nS = nrm(f, S0).map(v => v * flip), pS = f(S0, 0), qS = pr([pS[0] + nS[0] * 6, pS[1] + nS[1] * 6, pS[2] + nS[2] * 6]), sVis = dot(nS, VIEW) > 0;
+    const flag = `<g transform="translate(${qS[0].toFixed(1)} ${qS[1].toFixed(1)})" opacity="${sVis ? 1 : .4}"><circle r="13" fill="#2c86c9" stroke="#fff" stroke-width="4"/><text class="t s" y="-26" text-anchor="middle" fill="#2476b8" style="font-size:30px">출발</text></g>`;
+    const extra = [[qS[2] + 45, flag]];
+    if (vis) extra.push([q[2] + 45, ant(q, ang)]);
+    g.innerHTML = strip([{ f, s0: 0, s1: TAU, ns: NS, v0: -BW / 2, v1: BW / 2, nv: 2, flip, color: (i, j, a) => paint[a ? 0 : 1][i] ? PAINT : PAPER }], extra) + (vis ? '' : ant(q, ang, true));
+    const lap2 = t >= S0 + TAU;
+    setCap(cap, run ? (mode ? (lap2 ? '개미가 처음 자리의 뒷면을 걷고 있어요. 가장자리는 넘지 않았어요.' : '개미가 지나간 면을 주황색으로 칠해요.') : '개미는 바깥쪽 면만 걸어요. 안쪽 면은 하얀 그대로예요.')
+      : walked ? (mode ? '안쪽과 바깥쪽이 모두 주황색이에요.' : '안쪽 면은 하나도 칠해지지 않았어요.') : '', run || walked ? 'hot' : '');
+    if (ended) return;
+    if (run) say(mode ? (lap2 ? '한 바퀴 돌았더니 처음 자리의 <b>뒷면</b>에 왔어요!<br>한 바퀴 더 걸어요.' : '가장자리를 넘지 않고 <b>걷기만</b> 해요.<br>어디가 칠해질까요?')
+      : '개미가 지나간 곳을 <b>주황색</b>으로 칠해요.<br>두 바퀴를 걸어요.');
+    else if (walked) say(mode ? '가장자리를 넘지 않았는데 <b>안쪽과 바깥쪽</b>이 모두 칠해졌어요!' + (P.all() ? '<br>아래 질문에 답해요.' : '<br>이제 <b>보통 고리</b>도 걸어 봐요.')
+      : '두 바퀴를 걸어도 <b>바깥쪽 면</b>만 칠해졌어요.<br>' + (P.all() ? '아래 질문에 답해요.' : '이제 <b>뫼비우스의 띠</b>를 골라 봐요.'));
+    else say(mode ? '반 바퀴 비틀어 이은 <b>뫼비우스의 띠</b>예요.<br><b>개미 출발</b>을 눌러 봐요.' : '띠를 그대로 이은 <b>보통 고리</b>예요. 개미는 바깥쪽에서 출발해요.<br><b>개미 출발</b>을 눌러 봐요.');
+  });
+  function done() { paint[0].fill(1); if (mode) paint[1].fill(1); P.add(mode); if (P.all()) A.show(); }
+  function reset() { ended = false; P.reset(); A.reset(); hideEnd(1); setMode(0); }
+  $('#re1').onclick = () => { if (run) return; sfx.pop(); reset(); };
+  reset();
+})();
+
+/* =========== 2. 고리 자르기 =========== */
+(() => {
+  const g = $('#g2'), cap = $('#cap2'), go = $('#go2'), say = sayer('#b2'), P = pills('#cnt2', ['보통 고리 자르기', '뫼비우스의 띠 자르기']);
+  const NS = 96, GAP = 8, R2 = RR * 1.55, BLUEP = '#a9d8f7', ORGP = '#ffc77a';
+  let mode, f, c, m, st, ended;   // st 0 기다림 1 자르는 중 2 펼치는 중 3 끝
+  const A = asker('#ask2', '1', () => { ended = true; end(2, '보통 고리는 <b>2개</b>로 나뉘고,<br>뫼비우스의 띠는 <b>긴 고리 1개</b>로 남아요.', say); });
+  const mark = picker('#pick2', k => { if (st === 1 || st === 2) { toast('다 자를 때까지 기다려요'); return; } setMode(+k); });
+  function setMode(k) { mode = k; mark(String(k)); f = band(k === 1); c = m = st = 0; go.disabled = false; go.textContent = '가운데 자르기'; }
+  go.onclick = () => { audio(); if (st === 1 || st === 2) return; sfx.pop(); c = m = 0; st = 1; go.disabled = true; };
+  // 뫼비우스 띠를 자른 긴 고리 : 반지름 R2인 큰 고리, 두 바퀴 꼬임
+  const big = (s, v) => {
+    const a = s / 2 + A0, ps = TAU * H(s / TAU), w = v - (GAP / 2 + BW / 2) / 2, sp = Math.sin(ps);
+    return [R2 * Math.cos(a) + w * sp * Math.cos(a), R2 * Math.sin(a) + w * sp * Math.sin(a), w * Math.cos(ps)];
+  };
+  const mix = (p, q, k) => [lerp(p[0], q[0], k), lerp(p[1], q[1], k), lerp(p[2], q[2], k)];
+  const scissors = (q, ang) => `<g transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)}) rotate(${ang.toFixed(1)}) scale(1.5)">
+    <path d="M0 0L58 -16M0 0L58 16" stroke="#7d8d9b" stroke-width="8" stroke-linecap="round"/><circle cx="-26" cy="-14" r="13" fill="none" stroke="#e0603a" stroke-width="7"/><circle cx="-26" cy="14" r="13" fill="none" stroke="#e0603a" stroke-width="7"/><circle r="4" fill="#33414f"/></g>`;
+  loop(1, dt => {
+    if (st === 1) { c = Math.min(1, c + dt / 4200); if (c >= 1) { st = 2; sfx.pop(); } }
+    else if (st === 2) { m = Math.min(1, m + dt / 1900); if (m >= 1) { st = 3; go.disabled = false; go.textContent = '다시 자르기'; P.add(mode); if (P.all()) A.show(); sfx.good(); } }
+    const em = ease(m), base = { f, ns: NS, flip: 1, color: () => PAPER };
+    let pieces = [], extra = [], top = '';
+    if (st <= 1) {
+      const sc = c * TAU, nc = Math.max(1, Math.round(NS * c)), nu = Math.max(1, NS - nc);
+      if (c < 1) pieces.push({ ...base, s0: sc, s1: TAU, ns: nu, v0: -BW / 2, v1: BW / 2, nv: 2, mid: true });
+      if (c > 0) pieces.push({ ...base, s0: 0, s1: sc, ns: nc, v0: GAP / 2, v1: BW / 2, nv: 1 }, { ...base, s0: 0, s1: sc, ns: nc, v0: -BW / 2, v1: -GAP / 2, nv: 1 });
+      if (st === 1) { const q1 = pr(f(sc, 0)), q2 = pr(f(sc + .05, 0)); top = scissors(q1, Math.atan2(q2[1] - q1[1], q2[0] - q1[0]) * 180 / Math.PI); }
+    } else if (mode === 0) {
+      const up = em * 80;
+      pieces.push({ ...base, f: (s, v) => { const p = f(s, v); return [p[0], p[1], p[2] + up]; }, s0: 0, s1: TAU, v0: GAP / 2, v1: BW / 2, nv: 1, color: () => BLUEP },
+        { ...base, f: (s, v) => { const p = f(s, v); return [p[0], p[1], p[2] - up]; }, s0: 0, s1: TAU, v0: -BW / 2, v1: -GAP / 2, nv: 1, color: () => ORGP });
+    } else {
+      pieces.push({ ...base, f: (s, v) => mix(f(s, v), big(s, v), em), s0: 0, s1: 2 * TAU, ns: NS * 2, v0: GAP / 2, v1: BW / 2, nv: 1, color: () => ORGP });
+    }
+    g.innerHTML = strip(pieces, extra) + top;
+    setCap(cap, st === 1 ? '가위가 가운데 선을 따라 한 바퀴 돌아요.' : st >= 2 ? (mode ? '고리 1개! 처음보다 길이가 두 배인 긴 고리예요.' : '파란 고리와 주황 고리, 고리 2개가 됐어요.') : '', st >= 2 ? 'hot' : '');
+    if (ended) return;
+    if (st === 0) say((mode ? '<b>뫼비우스의 띠</b>를 가운데 선을 따라 잘라요.' : '<b>보통 고리</b>를 가운데 선을 따라 잘라요.') + '<br>몇 개가 될까요? <b>가운데 자르기</b>를 눌러요.');
+    else if (st === 1) say('빨간 점선이 가운데 선이에요.<br>가위가 한 바퀴 돌 때까지 지켜봐요.');
+    else if (st === 3) say(mode ? '뫼비우스의 띠는 <b>고리 1개</b>로 남았어요!<br>' + (P.all() ? '아래 질문에 답해요.' : '이제 <b>보통 고리</b>도 잘라 봐요.')
+      : '보통 고리는 <b>고리 2개</b>로 나뉘었어요.<br>' + (P.all() ? '아래 질문에 답해요.' : '이제 <b>뫼비우스의 띠</b>를 골라 잘라 봐요.'));
+  });
+  function reset() { ended = false; P.reset(); A.reset(); hideEnd(2); setMode(0); }
+  $('#re2').onclick = () => { if (st === 1 || st === 2) return; sfx.pop(); reset(); };
+  reset();
+})();
+
+/* =========== 3. 몸 통과 고리 =========== */
+(() => {
+  const g = $('#g3'), r = $('#r3'), cap = $('#cap3'), go = $('#go3'), say = sayer('#b3'), P = pills('#cnt3', ['2센티미터 간격', '1센티미터 간격', '몸 통과하기']);
+  const LEN = [1, 3, 5.5], GAPCM = [0, 2, 1], FLOOR = 590, SC = 200, PX = 860, HEAD = FLOOR - 250;   // SC : 1미터 = 200 (고리 · 사람)
+  let k, hy, pass, bar, ended;
+  const A = asker('#ask3', '1', () => { ended = true; end(3, '종이의 양은 <b>그대로</b>예요.<br>자른 모양이 펼쳐져서 <b>둘레</b>가 길어졌어요.', say); });
+  const ticks = [...$('#t3').children];
+  function setK(v) { k = v; r.value = v; ticks.forEach((b, i) => b.classList.toggle('on', i === v)); pass = 0; hy = HEAD - 40; if (v) P.add(v - 1); check(); }
+  r.oninput = () => { audio(); sfx.pop(); setK(+r.value); };
+  ticks.forEach((b, i) => b.onclick = () => { audio(); sfx.pop(); setK(i); });
+  go.onclick = () => {
+    audio();
+    if (!k) { toast('자르지 않은 종이로는 통과할 수 없어요'); sfx.bad(); return; }
+    if (pass === 1) return; sfx.pop(); pass = 1; hy = HEAD - 40;
+  };
+  function check() { if (P.all()) A.show(); }
+  const person = (x, c) => `<g transform="translate(${x} ${FLOOR})" fill="${c}"><circle cy="-226" r="24"/><rect x="-34" y="-198" width="68" height="112" rx="26"/><rect x="-27" y="-100" width="22" height="100" rx="10"/><rect x="5" y="-100" width="22" height="100" rx="10"/></g>`;
+  function a4(now) {
+    const X = 60, Y = 50, K = 12, w = 21 * K, h = 29.7 * K, s = GAPCM[k];
+    let o = `<rect x="${X}" y="${Y}" width="${w}" height="${h}" fill="#fff" stroke="#9aa9b6" stroke-width="4"/>`;
+    if (!s) {
+      const per = 2 * (w + h);
+      o += `<rect x="${X}" y="${Y}" width="${w}" height="${h}" fill="none" stroke="${AIR}" stroke-width="9" stroke-dasharray="260 ${per - 260}" stroke-dashoffset="${(-now * .3 % per).toFixed(1)}"/>`;
+      o += txt(X + w / 2, Y + h / 2 - 10, 'A4 한 장', '#6c7a8a') + txt(X + w / 2, Y + h / 2 + 40, '둘레 약 1미터', '#b35f00', 'middle', 't s');
+    } else {
+      let n = Math.floor((h / K - 2) / s) + 1; if (n % 2 === 0) n--;
+      const y0 = Y + (h - (n - 1) * s * K) / 2, cx = X + w / 2;
+      o += `<path d="M${cx} ${Y}V${Y + h}" stroke="#9aa9b6" stroke-width="3" stroke-dasharray="8 7"/>`;
+      for (let i = 0; i < n; i++) {
+        const y = y0 + i * s * K;
+        o += i % 2 === 0 ? `<path d="M${X + K} ${y}H${X + w - K}" stroke="#e0473f" stroke-width="3.5"/>` : `<path d="M${X} ${y}H${cx - K}M${cx + K} ${y}H${X + w}" stroke="#2c86c9" stroke-width="3.5"/>`;
+      }
+      o += `<path d="M${cx} ${y0}V${y0 + (n - 1) * s * K}" stroke="#7a4fd0" stroke-width="5"/>`;
+    }
+    return o + txt(330, Y + h + 52, '종이의 양 : A4 한 장 그대로', '#2476b8', 'middle', 't s');
+  }
+  function ruler() {
+    const X = 60, M = 180, Y = 680; let o = `<path d="M${X} ${Y}H${X + 6 * M}" stroke="#b98700" stroke-width="4"/>`;
+    for (let i = 0; i <= 6; i++) o += `<path d="M${X + i * M} ${Y - 10}V${Y + 10}" stroke="#b98700" stroke-width="4"/>` + `<text x="${X + i * M}" y="${Y + 44}" text-anchor="middle" font-family="Jua" font-size="28" fill="#8a6400">${i}미터</text>`;
+    return o + `<rect x="${X}" y="${Y - 36}" width="${(bar * M).toFixed(1)}" height="26" rx="13" fill="${AIR}"/>` + `<text x="${X + bar * M + 14}" y="${Y - 14}" font-family="Jua" font-size="30" fill="#b35f00">둘레 약 ${LEN[k]}미터</text>`;
+  }
+  loop(2, (dt, now) => {
+    bar += (LEN[k] - bar) * Math.min(1, dt / 160);
+    if (pass === 1) { hy += dt * .14; if (hy >= FLOOR) { hy = FLOOR; pass = 2; P.add(2); sfx.good(); check(); } }
+    const two = k === 2, rx = LEN[k] / Math.PI / 2 * SC, ry = rx * .28;
+    const hoop = (sweep) => `<path d="M${PX - rx} ${hy}A${rx} ${ry} 0 0 ${sweep} ${PX + rx} ${hy}" fill="none" stroke="#ffb84d" stroke-width="16"/><path d="M${PX - rx} ${hy}A${rx} ${ry} 0 0 ${sweep} ${PX + rx} ${hy}" fill="none" stroke="#d9761a" stroke-width="16" stroke-dasharray="5 9"/>`;
+    let o = a4(now);
+    if (k) o += hoop(1);
+    o += two ? person(PX - 62, '#8fb8d8') + person(PX + 62, '#a9c9a0') : person(PX, '#8fb8d8');
+    if (k) o += hoop(0);
+    else o += `<rect x="${PX + 60}" y="${FLOOR - 190}" width="${.21 * SC}" height="${.297 * SC}" fill="#fff" stroke="${AIR}" stroke-width="4"/>` + txt(PX + 81, FLOOR - 205, 'A4', '#b35f00', 'middle', 't s');
+    g.innerHTML = o + ruler();
+    setCap(cap, !k ? 'A4 종이의 가장자리를 한 바퀴 돌면 약 1미터예요.' : k === 1 ? '2센티미터 간격으로 자르면 둘레가 약 3미터인 고리가 돼요.' : '1센티미터 간격이면 둘레가 약 5.5미터! 친구 두 명이 함께 통과해요.', k ? 'hot' : '');
+    if (ended) return;
+    if (pass === 1) say('고리가 머리부터 발끝까지 내려가요.');
+    else if (P.all()) say('종이 한 장으로 몸이 통과했어요!<br>아래 질문에 답해요.');
+    else if (pass === 2) say('통과했어요! ' + (P.has(0) && P.has(1) ? '' : '이번엔 <b>다른 간격</b>으로 바꿔 봐요.'));
+    else if (!k) say('빨간 선과 파란 선을 번갈아 자르면 어떻게 될까요?<br>아래 <b>슬라이더</b>로 간격을 바꿔 봐요.');
+    else say(`빨간 선과 파란 선을 번갈아 자르고, 보라 선(접힌 선)을 잘라요.<br><b>통과해 보기</b>를 눌러요.`);
+  });
+  function reset() { ended = false; bar = 1; P.reset(); A.reset(); hideEnd(3); setK(0); }
+  $('#re3').onclick = () => { sfx.pop(); reset(); };
+  reset();
+})();
+
+/* =========== 4. 종이 딱총 =========== */
+(() => {
+  const g = $('#g4'), cap = $('#cap4'), say = sayer('#b4'), sl = $('#sl4'), fa = $('#fa4'), P = pills('#cnt4', ['천천히 내리기', '빠르게 내리기']);
+  const PV = [250, 210], EAR = [1090, 420], X0 = 470, V = .8;   // 쥔 자리 · 귀 · 공기 떨림이 출발하는 곳 · 퍼지는 빠르기
+  const AIRD = []; for (let y = 230; y <= 610; y += 48) for (let x = 490; x <= 1010; x += 40) AIRD.push([x + (y / 48 % 2) * 20, y]);
+  let st, fast, T, popT, ang, open, ended;   // st 0 기다림 1 내리는 중 2 끝
+  const A = asker('#ask4', '1', () => { ended = true; end(4, '종이가 공기를 세게 밀어 <b>공기가 떨렸어요</b>.<br>그 떨림이 귀에 닿아 \'펑\' 소리가 났어요.', say); });
+  function swing(f) { audio(); if (st === 1) return; sfx.pop(); fast = f; st = 1; T = 0; popT = null; sl.disabled = fa.disabled = true; }
+  sl.onclick = () => swing(false); fa.onclick = () => swing(true);
+  const popper = () => {
+    const fx = lerp(150, 330, open), fy = lerp(125, 300, open), flap = `<path d="M240 40L90 220L${fx.toFixed(1)} ${fy.toFixed(1)}Z" fill="#ffe3a3" stroke="#b89b62" stroke-width="5" stroke-linejoin="round"/>`;
+    return `<g transform="translate(${PV[0]} ${PV[1]}) rotate(${ang.toFixed(1)})">${open < .25 ? flap : ''}<path d="M0 0L240 40L90 220Z" fill="#fffaf0" stroke="#b89b62" stroke-width="5" stroke-linejoin="round"/><path d="M0 0L165 130" stroke="#d8c79f" stroke-width="3"/>${open >= .25 ? flap : ''}<circle r="30" fill="#f3c9a0" stroke="#c8956a" stroke-width="5"/></g>`;
+  };
+  loop(3, (dt, now) => {
+    if (st === 1) {
+      T += dt; const dur = fast ? 200 : 2000, q = clamp(T / dur, 0, 1);
+      ang = lerp(-95, 15, fast ? q * q : ease(q));
+      open = fast ? clamp((T - dur) / 50, 0, 1) : ease(q);
+      if (fast && T >= dur && popT === null) { popT = now; sfxBang(); }
+      if (T > dur + (fast ? 1500 : 400)) { st = 2; sl.disabled = fa.disabled = false; P.add(fast ? 1 : 0); if (P.all()) A.show(); }
+    }
+    const xp = popT === null ? -999 : X0 + (now - popT) * V, amp = fast && popT !== null ? 15 : 0;
+    let o = '';
+    for (const [x, y] of AIRD) {
+      let dx = amp * Math.sin((x - xp) / 16) * Math.exp(-(((x - xp) / 55) ** 2));
+      if (!fast && st === 1) dx = 1.6 * Math.sin(now / 70 + x / 25) * Math.exp(-(x - 490) / 160);
+      o += `<circle cx="${(x + dx).toFixed(1)}" cy="${y}" r="7" fill="#9fcdee"/>`;
+    }
+    if (amp && xp < EAR[0] + 160) for (let j = 0; j < 3; j++) { const rr = xp - 330 - j * 36; if (rr > 60) o += `<path d="M${330 + rr * Math.cos(.7)} ${420 - rr * Math.sin(.7)}A${rr} ${rr} 0 0 1 ${330 + rr * Math.cos(.7)} ${420 + rr * Math.sin(.7)}" fill="none" stroke="${AIR}" stroke-width="${7 - j * 2}" opacity="${(.9 - j * .25) * clamp(1 - (xp - 700) / 700, .15, 1)}"/>`; }
+    const hit = amp && xp > EAR[0] - 60 && xp < EAR[0] + 500;
+    o += `<g transform="translate(${EAR[0]} ${EAR[1]})">${hit ? '<circle r="78" fill="#fff3c4" stroke="#ffc933" stroke-width="6"/>' : ''}<path d="M-28 -50C10 -78 52 -48 44 -6C38 22 14 26 14 50C14 70 -10 78 -24 62" fill="#f3c9a0" stroke="#c8956a" stroke-width="7" stroke-linecap="round"/><path d="M-6 -24C12 -36 28 -18 18 0C10 12 -2 8 0 22" fill="none" stroke="#c8956a" stroke-width="6" stroke-linecap="round"/></g>`
+      + txt(EAR[0], EAR[1] + 140, '귀', '#6c7a8a');
+    o += popper();
+    if (popT !== null && now - popT < 900) { const k = clamp((now - popT) / 150, 0, 1); o += `<text x="430" y="210" text-anchor="middle" font-family="Jua" font-size="${(60 + 50 * k).toFixed(0)}" fill="#e0603a" stroke="#fff" stroke-width="8" paint-order="stroke" opacity="${clamp(1 - (now - popT - 500) / 400, 0, 1)}">펑!</text>`; }
+    o += txt(740, 690, '파란 점은 공기예요', '#2476b8', 'middle', 't s');
+    g.innerHTML = o;
+    setCap(cap, st === 1 && !fast ? '천천히 내리면 종이가 천천히 펼쳐져요.' : st === 2 && !fast ? '공기를 세게 밀지 못해서 소리가 거의 안 나요.' : popT !== null ? (hit ? '공기의 떨림이 귀에 닿았어요. 그래서 소리가 들려요!' : '종이가 확 펼쳐지며 공기를 세게 밀었어요. 공기가 떨려요!') : '', popT !== null ? 'hot' : '');
+    if (ended) return;
+    if (st === 1) say(fast ? '빠르게 내려요!' : '천천히 내려요…');
+    else if (st === 2) say(P.all() ? '빠르게 내릴 때만 \'펑\' 소리가 났어요.<br>아래 질문에 답해요.' : fast ? '빠르게 내리니 \'펑\'! 파란 공기가 떨렸어요.<br>이번엔 <b>천천히 내리기</b>를 눌러 봐요.' : '소리가 거의 안 났어요.<br>이번엔 <b>빠르게 내리기</b>를 눌러 봐요.');
+    else say('종이 딱총을 쥐고 아래로 내려요.<br><b>천천히</b> 내릴 때와 <b>빠르게</b> 내릴 때를 비교해요.');
+  });
+  function reset() { st = 0; ang = -95; open = 0; popT = null; fast = false; ended = false; sl.disabled = fa.disabled = false; P.reset(); A.reset(); hideEnd(4); }
+  $('#re4').onclick = () => { if (st === 1) return; sfx.pop(); reset(); };
+  reset();
+})();
+
+/* =========== 5. 고리 비행기 =========== */
+(() => {
+  const g = $('#g5'), cap = $('#cap5'), go = $('#go5'), say = sayer('#b5'), P = pills('#cnt5', ['작은 고리가 앞', '큰 고리가 앞']);
+  const X0 = 110, M = 165, Y0 = 330, YE = 545;   // 출발선 · 1칸(1미터) · 던지는 높이 · 바닥에 놓인 높이
+  let fl = '';
+  for (let i = 0; i <= 6; i++) { const x = X0 + i * M, c = i === 3 ? '#f08a00' : '#3a9ae0'; fl += `<rect x="${x - 7}" y="636" width="14" height="40" rx="4" fill="${c}"/>` + txt(x, 718, i ? i + '칸' : '출발', i === 3 ? '#b35f00' : '#2476b8', 'middle', 't s'); }
+  $('#floor5').innerHTML = fl;
+  let mode, st, T, trail, res, ended;   // st 0 기다림 1 나는 중 2 끝
+  const A = asker('#ask5', '0', () => { ended = true; end(5, '<b>작은 고리가 앞</b>일 때 똑바로 날아요.<br>뒤쪽 큰 고리가 방향을 잡아 줘요.', say); });
+  const mark = picker('#pick5', k => { if (st === 1) { toast('비행기가 내려앉을 때까지 기다려요'); return; } setMode(+k); });
+  function setMode(k) { mode = k; mark(String(k)); st = T = 0; trail = []; go.disabled = false; }
+  go.onclick = () => { audio(); if (st === 1) return; sfx.pop(); st = 1; T = 0; trail = []; go.disabled = true; };
+  // q(0~1)에 따른 자리와 기울기. a=0이면 작은 고리가 오른쪽(앞)
+  function path(q) {
+    if (!mode) return { x: X0 + q * M * 4.4, y: Y0 + (YE - Y0) * q ** 1.8, a: 9 * Math.sin(q * Math.PI) };
+    const x = X0 + M * 2.3 * (1 - (1 - q) ** 1.5), y = Y0 + (YE - Y0) * q ** 1.3 - 30 * Math.sin(q * Math.PI) * (q < .6);
+    const a = q < .3 ? 180 + 24 * Math.sin(q * 42) * q / .3 : q < .7 ? 180 + 180 * ease((q - .3) / .4) : 360 + 8 * (q - .7) / .3;
+    return { x, y, a };
+  }
+  const plane = (p) => `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.a.toFixed(1)})">
+    <ellipse cx="-118" cy="45" rx="13" ry="50" fill="none" stroke="#ff9f43" stroke-width="10"/><rect x="-140" y="-6" width="280" height="12" rx="6" fill="#fff" stroke="#e0603a" stroke-width="4"/>
+    <ellipse cx="122" cy="19" rx="9" ry="24" fill="none" stroke="#3a9ae0" stroke-width="9"/></g>`;
+  const rot = (p, lx, ly) => { const r = p.a * Math.PI / 180; return [p.x + lx * Math.cos(r) - ly * Math.sin(r), p.y + lx * Math.sin(r) + ly * Math.cos(r)]; };
+  loop(4, dt => {
+    const dur = mode ? 2700 : 2300;
+    if (st === 1) { T += dt; if (T >= dur) { T = dur; st = 2; go.disabled = false; P.add(mode); sfx.good(); if (P.all()) A.show(); } }
+    const q = st ? T / dur : 0, p = path(q);
+    if (st === 1 && (!trail.length || Math.hypot(p.x - trail[trail.length - 1][0], p.y - trail[trail.length - 1][1]) > 26)) trail.push([p.x, p.y]);
+    let o = trail.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${(y + 30).toFixed(1)}" r="5" fill="#9aa9b6"/>`).join('');
+    o += plane(p);
+    if (st === 1) {   // 공기저항 화살표 : 나는 쪽과 반대로, 큰 고리에 크게
+      const b = rot(p, -118, 45), s = rot(p, 122, 19);
+      o += arrow(b[0] - 20, b[1], 180, 120, 22) + arrow(s[0] - 14, s[1], 180, 58, 12);
+      o += txt(b[0] - 80, b[1] - 46, '공기저항', '#b35f00', 'middle', 't s');
+    }
+    if (st === 2 && !mode) o += `<text x="${p.x.toFixed(0)}" y="${(p.y - 60).toFixed(0)}" text-anchor="middle" font-family="Jua" font-size="44" fill="#2476b8" stroke="#fff" stroke-width="8" paint-order="stroke">3칸 넘게 똑바로!</text>`;
+    g.innerHTML = o;
+    setCap(cap, st === 1 ? (mode ? (q < .3 ? '앞쪽 큰 고리가 공기에 막혀 비틀거려요.' : '큰 고리가 공기저항을 더 많이 받아 뒤로 끌려요.') : '뒤쪽 큰 고리가 공기저항을 더 많이 받아 방향을 잡아요.')
+      : st === 2 ? (mode ? '빙 돌아서 큰 고리가 뒤로 갔어요.' : '작은 고리가 앞을 향한 채 똑바로 날았어요.') : '', st ? 'hot' : '');
+    if (ended) return;
+    if (st === 1) say('주황 화살표는 <b>공기저항</b>이에요.<br>큰 고리가 더 큰 화살표를 받아요.');
+    else if (st === 2) say(P.all() ? '두 가지를 모두 날려 봤어요!<br>아래 질문에 답해요.' : mode ? '큰 고리가 앞이면 빙 돌아서 <b>큰 고리가 뒤로</b> 가요.<br>이번엔 <b>작은 고리가 앞</b>을 골라 봐요.' : '작은 고리가 앞이면 <b>똑바로</b> 날아요.<br>이번엔 <b>큰 고리가 앞</b>을 골라 봐요.');
+    else say(mode ? '<b>큰 고리</b>를 앞에 두고 날려요.<br>어떻게 날아갈까요? <b>날리기</b>를 눌러요.' : '빨대 앞에 <b>작은 고리</b>, 뒤에 <b>큰 고리</b>를 붙였어요.<br><b>날리기</b>를 눌러요.');
+  });
+  function reset() { ended = false; P.reset(); A.reset(); hideEnd(5); setMode(0); }
+  $('#re5').onclick = () => { if (st === 1) return; sfx.pop(); reset(); };
+  reset();
+})();
+
+/* =========== 6. O/X · 낱말 퀴즈 =========== */
+(() => {
+  const W = ['뫼비우스의 띠', '둘레', '진동', '공기저항', '비행 안정성'];
+  const Q = [
+    { q: '보통 종이 고리는 면이 두 개예요.', a: true, ok: '맞아요! 안쪽 면과 바깥쪽 면이 따로 있어요.', no: '보통 고리는 안쪽 면과 바깥쪽 면이 따로 있어요. 다시 골라 봐요!' },
+    { q: '뫼비우스의 띠는 안쪽 면과 바깥쪽 면이 따로 있어요.', a: false, ok: '맞아요! 안쪽과 바깥쪽이 하나로 이어져 면이 하나예요.', no: '개미가 걷기만 해도 안쪽과 바깥쪽을 모두 지났어요. 다시 골라 봐요!' },
+    { q: '뫼비우스의 띠를 가운데를 따라 자르면 고리 2개가 돼요.', a: false, ok: '맞아요! 길이가 두 배인 긴 고리 1개가 돼요.', no: '뫼비우스의 띠는 잘라도 고리 하나로 남았어요. 다시 골라 봐요!' },
+    { q: 'A4 종이를 여러 번 자르고 펼치면 종이의 양이 늘어나요.', a: false, ok: '맞아요! 종이의 양은 그대로예요. 둘레가 길어졌어요.', no: '종이가 늘어난 것이 아니에요. 다시 골라 봐요!' },
+    { q: '종이 딱총의 \'펑\' 소리는 종이가 터져서 나요.', a: false, ok: '맞아요! 공기가 떨려서 소리가 나요.', no: '종이는 터지지 않았어요. 다시 골라 봐요!' },
+    { q: '고리 비행기는 작은 고리가 앞일 때 똑바로 날아요.', a: true, ok: '맞아요! 뒤쪽 큰 고리가 방향을 잡아 줘요.', no: '큰 고리가 앞이면 빙 돌아서 큰 고리가 뒤로 갔어요. 다시 골라 봐요!' },
+    { q: '반 바퀴 비틀어 이어서 면이 하나뿐인 띠는?', w: 0 },
+    { q: '어떤 모양의 가장자리를 따라 한 바퀴 도는 길이는?', w: 1 },
+    { q: '물체가 빠르게 떨리는 것은?', w: 2 },
+    { q: '공기가 움직이는 물체를 막는 힘은?', w: 3 },
+    { q: '날아가는 물체가 방향을 바르게 유지하는 성질은?', w: 4 }
+  ];
+  const dots = $('#dots6'), qb = $('#q6'), ox = $('#ox6'), o = $('#o6'), x = $('#x6'), qw = $('#qw6'), fb = $('#fb6'), nx = $('#nx6'), re = $('#re6');
+  let i = 0, lock = false;
+  dots.innerHTML = Q.map((_, j) => `<i>${j + 1}</i>`).join('');
+  qw.innerHTML = W.map((w, j) => `<button data-k="${j}">${w}</button>`).join('');
+  const wb = [...qw.children];
+  function say(t, cls) { fb.className = 'qfb'; void fb.offsetWidth; fb.className = 'qfb ' + cls; fb.textContent = t; }
+  function ask() {
+    lock = false; o.disabled = x.disabled = false; o.classList.remove('pick'); x.classList.remove('pick'); wb.forEach(b => { b.classList.remove('pick'); b.disabled = false; }); nx.hidden = true;
+    const word = Q[i].w !== undefined; ox.hidden = word; qw.classList.toggle('on', word);
+    qb.innerHTML = `<small>문제 ${i + 1} / ${Q.length} · ${word ? '알맞은 낱말을 눌러요' : 'O/X'}</small><span>${Q[i].q}</span>`;
+    fb.className = 'qfb'; fb.textContent = word ? '아래 낱말 가운데 하나를 눌러요!' : '맞으면 O, 틀리면 X를 눌러요!';
+    [...dots.children].forEach((d, j) => { d.className = j < i ? 'ok' : j === i ? 'now' : ''; });
+  }
+  function right(btn, e, msg) {
+    lock = true; o.disabled = x.disabled = true; wb.forEach(b => b.disabled = true); btn.classList.add('pick'); dots.children[i].className = 'ok';
+    say(msg, 'good'); sparkle(e.clientX, e.clientY, 18);
+    if (i < Q.length - 1) { sfx.good(); nx.hidden = false; }
+    else { re.hidden = false; coach('#b6', '모든 문제를 풀었어요! 정말 잘했어요.'); finish(5, '#c6'); }
+  }
+  function ans(v, btn, e) { if (lock) return; audio(); if (v !== Q[i].a) { sfx.bad(); say(Q[i].no, 'bad'); return; } right(btn, e, Q[i].ok); }
+  o.onclick = e => ans(true, o, e); x.onclick = e => ans(false, x, e);
+  wb.forEach((b, j) => b.onclick = e => {
+    if (lock) return; audio();
+    if (j !== Q[i].w) { sfx.bad(); say(`'${W[j]}' 말고 다른 낱말이에요. 다시 골라 봐요!`, 'bad'); return; }
+    right(b, e, `맞아요! ${W[j]}${(W[j].charCodeAt(W[j].length - 1) - 0xAC00) % 28 ? '이에요' : '예요'}.`);
+  });
+  nx.onclick = () => { i++; sfx.pop(); ask(); };
+  re.onclick = () => { i = 0; re.hidden = true; coach('#b6', '다섯 가지 실험을 떠올려 봐요. <br>O/X를 고르고, 알맞은 낱말을 눌러요!'); $('#c6').classList.remove('on'); sfx.pop(); ask(); };
+  ask();
+})();
+</script>
+</body>
+</html>
