@@ -788,7 +788,7 @@ const ant = (q, ang, ghost) => `<g transform="translate(${q[0].toFixed(1)} ${q[1
 /* =========== 5. 고리 비행기 =========== */
 (() => {
   const g = $('#g5'), cap = $('#cap5'), go = $('#go5'), say = sayer('#b5'), P = pills('#cnt5', ['작은 고리가 앞', '큰 고리가 앞']);
-  const X0 = 110, M = 165, Y0 = 330, YE = 545;   // 출발선 · 1칸(1미터) · 던지는 높이 · 바닥에 놓인 높이
+  const X0 = 340, M = 135, Y0 = 330, YE = 545;   // 출발선 · 1칸(1미터) · 던지는 높이 · 바닥에 놓인 높이
   let fl = '';
   for (let i = 0; i <= 6; i++) { const x = X0 + i * M, c = i === 3 ? '#f08a00' : '#3a9ae0'; fl += `<rect x="${x - 7}" y="636" width="14" height="40" rx="4" fill="${c}"/>` + txt(x, 718, i ? i + '칸' : '출발', i === 3 ? '#b35f00' : '#2476b8', 'middle', 't s'); }
   $('#floor5').innerHTML = fl;
